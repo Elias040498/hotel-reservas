@@ -8,10 +8,21 @@ import static org.junit.jupiter.api.Assertions.*;
 class ReservaTest {
 
     @Test
-    @DisplayName("Caso 1: Registro exitoso con datos válidos")
-    void shouldRegisterSuccessfullyWithValidData() {
+    @DisplayName("Caso 2: Rechazar número de habitación inválido")
+    void shouldRejectInvalidRoomNumber() {
         LocalDate fechaFutura = LocalDate.now().plusDays(5);
-        Reserva reserva = new Reserva("101", "Juan Perez", fechaFutura);
-        assertEquals("El registro ha sido exitoso", reserva.getMensaje());
+
+        // Primera letra distinta de 1,2,3
+        Reserva r1 = new Reserva("401", "Juan Perez", fechaFutura);
+        assertEquals("Ingrese una habitación valida", r1.getMensaje());
+
+        // Menos de 3 caracteres
+        Reserva r2 = new Reserva("12", "Juan Perez", fechaFutura);
+        assertEquals("Ingrese una habitación valida", r2.getMensaje());
+
+        // Letras en lugar de números
+        Reserva r3 = new Reserva("1AB", "Juan Perez", fechaFutura);
+        assertEquals("Ingrese una habitación valida", r3.getMensaje());
     }
+
 }
