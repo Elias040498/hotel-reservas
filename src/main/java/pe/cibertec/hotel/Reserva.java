@@ -9,6 +9,14 @@ public class Reserva {
     private String mensaje;
 
     public Reserva(String numeroHabitacion, String nombreCliente, LocalDate fechaReserva) {
+        // Validar campos vacíos
+        if (numeroHabitacion == null || numeroHabitacion.isBlank() ||
+                nombreCliente == null || nombreCliente.isBlank() ||
+                fechaReserva == null) {
+            this.mensaje = "Debe ingresar los datos requeridos";
+            return;
+        }
+
         // Validar número de habitación
         if (!esHabitacionValida(numeroHabitacion)) {
             this.mensaje = "Ingrese una habitación valida";
@@ -21,21 +29,23 @@ public class Reserva {
             return;
         }
 
+        // Validar fecha de reserva
+        if (!esFechaValida(fechaReserva)) {
+            this.mensaje = "Debe ingresar una fecha valida";
+            return;
+        }
+
         this.numeroHabitacion = numeroHabitacion;
         this.nombreCliente = nombreCliente;
         this.fechaReserva = fechaReserva;
         this.mensaje = "El registro ha sido exitoso";
     }
 
-    private boolean esNombreValido(String nombre) {
-        if (nombre == null || nombre.trim().length() < 4) return false;
-        // Verificar que tenga al menos 4 letras
-        int letras = 0;
-        for (char c : nombre.toCharArray()) {
-            if (Character.isLetter(c)) letras++;
-        }
-        return letras >= 4;
+    private boolean esFechaValida(LocalDate fecha) {
+        LocalDate hoy = LocalDate.now();
+        return fecha.isAfter(hoy);
     }
+
 }
 
 
