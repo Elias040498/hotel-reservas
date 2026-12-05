@@ -8,21 +8,15 @@ import static org.junit.jupiter.api.Assertions.*;
 class ReservaTest {
 
     @Test
-    @DisplayName("Caso 2: Rechazar número de habitación inválido")
-    void shouldRejectInvalidRoomNumber() {
+    @DisplayName("Caso 3: Rechazar nombre con menos de 4 caracteres")
+    void shouldRejectShortClientName() {
         LocalDate fechaFutura = LocalDate.now().plusDays(5);
 
-        // Primera letra distinta de 1,2,3
-        Reserva r1 = new Reserva("401", "Juan Perez", fechaFutura);
-        assertEquals("Ingrese una habitación valida", r1.getMensaje());
+        Reserva r1 = new Reserva("101", "Ana", fechaFutura); // 3 letras
+        assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", r1.getMensaje());
 
-        // Menos de 3 caracteres
-        Reserva r2 = new Reserva("12", "Juan Perez", fechaFutura);
-        assertEquals("Ingrese una habitación valida", r2.getMensaje());
-
-        // Letras en lugar de números
-        Reserva r3 = new Reserva("1AB", "Juan Perez", fechaFutura);
-        assertEquals("Ingrese una habitación valida", r3.getMensaje());
+        Reserva r2 = new Reserva("101", "Lu", fechaFutura); // 2 letras
+        assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", r2.getMensaje());
     }
 
 }
