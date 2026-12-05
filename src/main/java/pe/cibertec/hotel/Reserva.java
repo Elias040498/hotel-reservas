@@ -15,21 +15,26 @@ public class Reserva {
             return;
         }
 
+        // Validar nombre del cliente
+        if (!esNombreValido(nombreCliente)) {
+            this.mensaje = "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+            return;
+        }
+
         this.numeroHabitacion = numeroHabitacion;
         this.nombreCliente = nombreCliente;
         this.fechaReserva = fechaReserva;
         this.mensaje = "El registro ha sido exitoso";
     }
 
-    private boolean esHabitacionValida(String numero) {
-        if (numero == null || numero.length() != 3) return false;
-        char primerCaracter = numero.charAt(0);
-        if (primerCaracter != '1' && primerCaracter != '2' && primerCaracter != '3') return false;
-        return Character.isDigit(numero.charAt(1)) && Character.isDigit(numero.charAt(2));
-    }
-
-    public String getMensaje() {
-        return mensaje;
+    private boolean esNombreValido(String nombre) {
+        if (nombre == null || nombre.trim().length() < 4) return false;
+        // Verificar que tenga al menos 4 letras
+        int letras = 0;
+        for (char c : nombre.toCharArray()) {
+            if (Character.isLetter(c)) letras++;
+        }
+        return letras >= 4;
     }
 }
 
